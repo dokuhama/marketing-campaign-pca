@@ -118,9 +118,9 @@ Open either notebook from the repository folder and choose **Restart Kernel and 
 
 ## Feedback
 
-**What the results show.** For outreach, finding more actual responders matters more than improving overall accuracy by a few points. The classification workflow encoded categories before splitting, and the original report also included heatmaps and bubble plots made with simulated values. The classification metrics above use the saved outputs in the DX699 appendix; the behavioral associations come from the separate exploratory milestone. Neither the simulations nor the observed associations establish causal effects.
+For outreach, finding more actual responders matters more than improving overall accuracy by a few points. The classification workflow encoded categories before splitting, and the original report also included heatmaps and bubble plots made with simulated values. The classification metrics above use the saved outputs in the DX699 appendix; the behavioral associations come from the separate exploratory milestone. Neither the simulations nor the observed associations establish causal effects.
 
-**What I would improve.**
+**Improvement**
 
 1. **Rebuild the model evaluation.** Split first, fit encoding within each training fold, and exclude identifiers and features that would not be available when deciding whom to contact.
 2. **Compare models at the same contact budget.** Measure precision, recall, and lift among the top-ranked customers, compare against a simple recency baseline, and confirm the selected threshold on a later campaign.
