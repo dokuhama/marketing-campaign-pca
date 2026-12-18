@@ -1,39 +1,51 @@
 # Customer Analytics: Marketing PCA and Campaign Response
 
-Can a few dimensions summarize how customers shop, and can a model identify enough likely responders to make targeted outreach worthwhile? This Boston University DX699 project compares three public datasets, with the **Marketing Campaign** analysis as the focus. It separates what PCA can reveal about customer behavior from what a classifier can reliably predict.
+**Can customer data help a marketing team decide whom to contact?** This DX699 project uses principal component analysis (PCA) to summarize spending and purchase behavior, then tests whether a Random Forest can identify likely campaign responders. The two methods answer different questions: PCA describes how customers vary; the classifier measures how well that information supports an outreach decision.
 
 Derek Okuhama · Boston University DX699
 
-[Key findings](#key-findings) · [Methodology](#methodology) · [Dataset comparisons](#dataset-comparisons) · [Run the notebooks](#run-the-notebooks)
+[Data](#data) · [Methodology](#methodology) · [Key findings](#key-findings) · [Run the notebooks](#run-the-notebooks) · [Limitations and next steps](#limitations-and-next-steps)
+
+## Data
+
+| Dataset | Role in the analysis |
+| --- | --- |
+| **Marketing Campaign** | Main case study: **2,240 customer records** and **334 responses (~15%)** before filtering. Fields cover spending, purchase channels, demographics, and campaign history. |
+| Digital Marketing | Comparison dataset for online conversion and user engagement. |
+| Customer Churn | Comparison dataset for subscription retention and attrition. |
+
+These are three separate public datasets. The records were not joined or used to track the same customers across stages.
+
+## Methodology
+
+1. **Explore the campaign data.** The earlier milestone reviewed missingness, skew, and relationships with response. It documented 24 missing income values and a heavily imbalanced response class.
+2. **Compare customer structure with PCA.** After dropping incomplete records for the selected fields, standardized six campaign inputs: wine, meat, and gold spending; web and catalog purchases; and income. Compared cumulative explained variance and plotted the first two components.
+3. **Test campaign response separately.** Trained a Random Forest on original predictors, not PCA scores. Used five-fold CV for the default classifier, then a three-fold grid search on the training split. The selected forest used 50 trees and a maximum depth of 10.
+4. **Evaluate the decision, not just the score.** Compared test accuracy with a majority-class baseline and checked precision, recall, and F1 for responders on a **444-customer** test split.
 
 ## Key findings
 
 ![PC1 explains 57.62% in Marketing Campaign, 17.57% in Digital Marketing, and 18.75% in Customer Churn.](pca-variance.svg)
 
-- **A few dimensions captured most campaign variation.** PC1 explained **57.62%** of the variance across six standardized spending, purchase-channel, and income features. The first three components accounted for **over 80%**. The first two components showed a core group and a tail of outliers, not cleanly separated customer segments. PCA describes feature variation; these percentages do not measure response prediction.
-- **High accuracy hid weak responder coverage.** The default Random Forest recorded **87.64% mean accuracy across five CV folds**. On a separate 444-customer test split, the tuned model scored **88% accuracy**, but responder precision was **0.67**, recall was **0.29**, and F1 was **0.40**. It caught about **18 of 62 responders** and missed about **44**. Predicting everyone as a non-responder would have scored **86%** accuracy on the same split.
-- **The outreach decision changes when recall matters.** A 67% precision model can help build a small shortlist, but 29% recall is too low if the goal is to reach most likely responders. Before using the model, compare precision and recall at a fixed contact budget and test the chosen threshold on a later campaign.
+**A few dimensions summarized most of the campaign data.** PC1 explained **57.62%** of the variation across the six standardized inputs, and the first three components explained **over 80%**. The two-component plot showed a dense core and a tail rather than clearly separated segments. For outreach, the earlier exploratory analysis identified a more specific lead: responders tended to have purchased more recently, while income alone did not show a strong direct relationship with response. These are associations, not evidence that recency causes response.
 
-## Methodology
+**High accuracy did not translate into high responder coverage.** The default forest averaged **87.64% accuracy across five CV folds**. The table below reports the separate test results; the CV score is not a tuned-model test score.
 
-| Stage | Approach |
-| --- | --- |
-| **Inspect and prepare** | Reviewed distributions and missing values; used complete cases for the selected PCA features. |
-| **Explore customer structure** | Used StandardScaler and PCA to compare cumulative explained variance and visualize the first two components of each dataset. |
-| **Model response** | Trained Random Forest classifiers separately on the original predictors, not on PCA scores. Used five-fold CV for the default model and a three-fold grid search on the training split. The campaign search chose 50 trees and a maximum depth of 10. |
-| **Evaluate for outreach** | Read precision, recall, and F1 by class alongside accuracy and test-set class counts. |
+| Model | Test accuracy | Responder precision | Responder recall | Responder F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Always predict no response | 86% | — | 0.00 | 0.00 |
+| Default Random Forest | **89%** | 0.67 | **0.35** | **0.46** |
+| Tuned Random Forest | 88% | 0.67 | 0.29 | 0.40 |
 
-## Dataset comparisons
+The tuned forest identified **18 of 62 responders** and missed **44**. Tuning did not improve the metrics that mattered for this decision: precision stayed flat and recall fell. Before choosing a model for outreach, I would compare how many responders each model finds at the same contact budget and validate the chosen cutoff on a later campaign.
 
-| Dataset | PC1 variance | What the analysis showed |
-| --- | ---: | --- |
-| **Marketing Campaign** | **57.62%** | More variance concentrated in one component than in the other two datasets. The campaign classifier still missed most responders. |
-| Digital Marketing | 17.57% | The PCA projection did not reveal clear groups. On the saved test run, the tuned model reached 89% accuracy but only 23% recall for non-converters; 88% of the test split was already in the conversion class. |
-| Customer Churn | 18.75% | Variation was spread across multiple components, without clearly separated groups. The notebook's near-perfect random-split score was not a reliable headline result: its five-fold accuracy was about 80.5%. |
+### What the comparison datasets added
 
-The original report also included illustrative heatmaps and bubble plots built from simulated values. Those cells are excluded here; their correlations are not evidence about real ad spend, income, or conversion. For a future campaign run, fit encoding inside each validation fold, exclude identifiers and any features not available before outreach, and use a time-based holdout if campaign dates are available.
+- **Digital Marketing:** PC1 explained **17.57%** of variance, with no clear groups in the PCA plot. The earlier exploratory analysis found a positive association between email clicks and conversion. On the modeling test split, the tuned forest reached **89% accuracy** but identified only **23% of non-converters**. The accuracy number mainly reflected the dominant class.
+- **Customer Churn:** PC1 explained **18.75%**. The earlier analysis found that monthly contracts had nearly twice the observed churn rate of longer contracts. The modeling notebook's near-perfect random-split result contrasts with **80.5% five-fold accuracy**; it calls for an audit, not a claim of near-perfect performance.
 
 ## Run the notebooks
+
 
 | File | Purpose |
 | --- | --- |
@@ -41,7 +53,9 @@ The original report also included illustrative heatmaps and bubble plots built f
 | [02-campaign-classification.ipynb](02-campaign-classification.ipynb) | Run the campaign classifier and optional conversion and churn comparisons |
 | [requirements.txt](requirements.txt) | Python dependencies |
 
+
 From the repository folder:
+
 
 ```bash
 python -m venv .venv
@@ -51,4 +65,11 @@ mkdir -p data
 jupyter lab
 ```
 
+
 Download the campaign workbook from [Marketing Campaign](https://www.kaggle.com/datasets/rodsaldanha/arketing-campaign) and place it at `data/marketing_campaign.xlsx`. For the optional comparisons, use `data/digital_marketing_campaign_dataset.csv` from [Prediction in Digital Marketing](https://www.kaggle.com/datasets/rabieelkharoua/predict-conversion-in-digital-marketing-dataset) and `data/customer_churn_dataset-testing-master.csv` from [Customer Churn Dataset](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset). Then run each notebook from top to bottom. Inputs are not redistributed. The public notebooks retain the original analysis steps, with simpler loading and cleared outputs. The results here come from the saved project runs, not a new model run.
+
+## Limitations and next steps
+
+The PCA notebooks use selected features, not every field; the plots alone do not establish whether stable customer segments exist. The original classification workflow encoded categories before splitting. For a stronger evaluation, I would fit preprocessing inside each fold, remove identifiers and any information unavailable at outreach time, and compare precision-recall and lift against simple baselines. A later-campaign holdout would test whether the ranking travels beyond this sample.
+
+The original report included heatmaps and bubble plots built from simulated values. Those exercises are excluded here, and their correlations are not presented as findings about real customers. The earlier exploratory observations above come from the separate Milestone 3 analysis.
