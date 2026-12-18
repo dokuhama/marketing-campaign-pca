@@ -29,7 +29,7 @@
 
 ## About
 
-Can customer data help a marketing team decide whom to contact? This DX699 project uses principal component analysis (PCA) to describe how customers differ and Random Forests to test how well the original features predict outcomes. Campaign response is the main case study; online conversion and subscription churn are separate comparisons. PCA measures variation in the inputs, not prediction accuracy.
+Which customers should a marketing team prioritize for outreach? This DX699 project uses principal component analysis (PCA) to summarize differences in spending and purchase behavior, then tests how well a Random Forest predicts campaign response from the original customer features. Two separate datasets extend the analysis to online conversion and subscription churn.
 
 ## Data Sources
 
