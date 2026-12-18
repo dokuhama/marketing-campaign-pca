@@ -21,9 +21,9 @@
 - [Project structure](#project-structure)
 - [Methodology](#methodology)
 - [Key findings](#key-findings)
-- [How to run](#how-to-run)
-- [Notebook guide](#notebook-guide)
-- [Limitations and next steps](#limitations-and-next-steps)
+- [Runbook](#how-to-run)
+- [Notebook Guide](#notebook-guide)
+- [Feedback](#limitations-and-next-steps)
 
 ---
 
