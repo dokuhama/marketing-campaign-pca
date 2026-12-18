@@ -7,7 +7,10 @@
   <img src="https://img.shields.io/badge/Boston%20University-DX699-9e1b32" alt="Boston University DX699">
 </p>
 
-<p align="center"><strong>An analysis of customer behavior and campaign response</strong><br>Three datasets, with a closer look at how marketing PCA and classification answer different questions.</p>
+<p align="center">
+  <strong>Customer Behavior and Campaign Response</strong><br>
+  Using PCA to explore customer behavior and Random Forests to predict campaign response.
+</p>
 
 ---
 
