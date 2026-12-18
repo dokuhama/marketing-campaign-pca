@@ -39,7 +39,7 @@ Which customers should a marketing team prioritize for outreach? This DX699 proj
 | [Prediction in Digital Marketing](https://www.kaggle.com/datasets/rabieelkharoua/predict-conversion-in-digital-marketing-dataset) | Online engagement and conversion. In the exploratory analysis, 7,012 of 8,000 records (~88%) were converters. |
 | [Customer Churn Dataset](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset) | Subscription retention and attrition, including contract length, tenure, payment delays, and customer activity. |
 
-The datasets were analyzed separately; they do not follow the same customers across stages.
+The datasets were analyzed separately as they do not follow the same customers across stages.
 
 ## Project Structure
 
